@@ -58,10 +58,12 @@ jobs:
         uses: docker/build-push-action@v4
         with:
           context: .
-          file: src/Dockerfile
+          # Dockerfile is in the repository root (not under src/) — update path accordingly
+          file: ./Dockerfile
           push: true
           tags: ${{ steps.prepare.outputs.image }}
 
       - name: Output pushed image
         run: |
           echo "Pushed image: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/${{ secrets.REPOSITORY_NAME }}:latest"
+
